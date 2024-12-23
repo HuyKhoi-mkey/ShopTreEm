@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Chi tiết đơn hàng - Shop Quần Áo Trẻ Em</title>
+</head>
+<body>
+    <main>
+        <div class="container">
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+                [[${successMessage}]]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <h2 class="mb-4">Chi tiết đơn hàng #[[${donHang.id}]]</h2>
+
+            <!-- Thông tin đơn hàng -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Thông tin đơn hàng</h5>
+                            <div class="mb-3">
+                                <strong>Mã đơn hàng:</strong> #[[${donHang.id}]]
+                            </div>
+                            <div class="mb-3">
+                                <strong>Ngày đặt:</strong> [[${#temporals.format(donHang.ngayDat, 'dd/MM/yyyy HH:mm')}]]
+                            </div>
+                            <div class="mb-3">
+                                <strong>Trạng thái:</strong>
+                                <span th:class="${'badge ' + 
+                                    (donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).CHO_XAC_NHAN ? 'bg-warning' : 
+                                    donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_XAC_NHAN ? 'bg-info' :
+                                    donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DANG_GIAO ? 'bg-primary' :
+                                    donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_GIAO ? 'bg-success' : 'bg-danger')}">
+                                    [[${donHang.trangThai.moTa}]]
+                                </span>
+                            </div>
+                            <div class="mb-3">
+                                <strong>Phương thức thanh toán:</strong> 
+                                [[${donHang.phuongThucThanhToan == 'COD' ? 'Thanh toán khi nhận hàng' : 'Chuyển khoản ngân hàng'}]]
+                            </div>
+                            <div class="mb-3" th:if="${donHang.ghiChu}">
+                                <strong>Ghi chú:</strong> [[${donHang.ghiChu}]]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Thông tin giao hàng</h5>
+                            <div class="mb-3">
+                                <strong>Họ tên:</strong> [[${donHang.nguoiDung.fullName}]]
+                            </div>
+                            <div class="mb-3">
+                                <strong>Email:</strong> [[${donHang.nguoiDung.email}]]
+                            </div>
+                            <div class="mb-3">
+                                <strong>Số điện thoại:</strong> [[${donHang.nguoiDung.phone}]]
+                            </div>
+                            <div class="mb-3">
+                                <strong>Địa chỉ:</strong> [[${donHang.nguoiDung.address}]]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chi tiết sản phẩm -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Chi tiết sản phẩm</h5>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Size</th>
+                                    <th>Đơn giá</th>
+                                    <th>Số lượng</th>
+                                    <th>Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="chiTiet : ${donHang.chiTietDonHangs}">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img th:src="@{${chiTiet.sanPham.hinhAnh}}"
+                                                 class="img-thumbnail me-2"
+                                                 style="width: 50px; height: 50px; object-fit: cover;">
+                                            <span th:text="${chiTiet.sanPham.tenSanPham}"></span>
+                                        </div>
+                                    </td>
+                                    <td>[[${chiTiet.size.tenSize}]]</td>
+                                    <td th:text="${#numbers.formatDecimal(chiTiet.donGia, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                    <td th:text="${chiTiet.soLuong}"></td>
+                                    <td th:text="${#numbers.formatDecimal(chiTiet.donGia * chiTiet.soLuong, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-end"><strong>Tổng cộng:</strong></td>
+                                    <td><strong th:text="${#numbers.formatDecimal(donHang.tongTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút quay lại -->
+            <div class="text-center">
+                <a href="/don-hang" class="btn btn-primary">
+                    Quay lại danh sách đơn hàng
+                </a>
+            </div>
+        </div>
+    </main>
+</body>
+</html> 

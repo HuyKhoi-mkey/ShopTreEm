@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/admin :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Dashboard - Admin</title>
+</head>
+<body>
+    <main>
+        <h2 class="mb-4">Dashboard</h2>
+        <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Đơn hàng mới</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${donHangMoi}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Thêm các card thống kê khác -->
+        </div>
+        <div class="row mt-4">
+            <!-- Doanh thu tháng và năm -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Doanh thu</h5>
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="text-muted">Tháng này</div>
+                                <h3 class="text-primary" th:text="${#numbers.formatDecimal(doanhThuThang, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                    0 VNĐ
+                                </h3>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-muted">Năm nay</div>
+                                <h3 class="text-success" th:text="${#numbers.formatDecimal(doanhThuNam, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                    0 VNĐ
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biểu đồ thống kê -->
+        <div class="row mt-4">
+            <!-- Thống kê theo tháng -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Doanh thu theo tháng</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Tháng</th>
+                                        <th>Doanh thu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="entry : ${thongKeTheoThang}">
+                                        <td th:text="${entry.key}">Tháng</td>
+                                        <td th:text="${#numbers.formatDecimal(entry.value, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                            0 VNĐ
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thống kê theo năm -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Doanh thu theo năm</h5>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Năm</th>
+                                        <th>Doanh thu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="entry : ${thongKeTheoNam}">
+                                        <td th:text="${entry.key}">Năm</td>
+                                        <td th:text="${#numbers.formatDecimal(entry.value, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                            0 VNĐ
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html> 

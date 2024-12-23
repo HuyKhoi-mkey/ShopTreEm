@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="/css/common.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Đăng nhập</h2>
+            
+            <div th:if="${error}" class="alert alert-error">
+                <p th:text="${error}"></p>
+            </div>
+            
+            <div th:if="${param.success}" class="alert alert-success">
+                <p>Đăng ký thành công, vui lòng đăng nhập</p>
+            </div>
+            
+            <form th:action="@{/dang-nhap}" method="post">
+                <div class="form-group">
+                    <label>Tên đăng nhập:</label>
+                    <input type="text" name="username" required/>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu:</label>
+                    <input type="password" name="password" required/>
+                </div>
+                <button type="submit" class="btn">Đăng nhập</button>
+            </form>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <p>Chưa có tài khoản? <a href="/dang-ky">Đăng ký ngay</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Thanh toán - Shop Quần Áo Trẻ Em</title>
+</head>
+<body>
+    <main>
+        <div class="container">
+            <h2 class="mb-4">Thanh toán</h2>
+            
+            <form th:action="@{/thanh-toan}" method="post"
+                  onsubmit="return confirm('Bạn có chắc muốn đặt hàng?')">
+                
+                <div class="row">
+                    <!-- Thông tin giao hàng -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Thông tin giao hàng</h5>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Họ tên</label>
+                                    <input type="text" class="form-control" name="fullName"
+                                           th:value="${nguoiDung.fullName}" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" name="email"
+                                           th:value="${nguoiDung.email}" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Số điện thoại</label>
+                                    <input type="tel" class="form-control" name="phone"
+                                           th:value="${nguoiDung.phone}" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Địa chỉ giao hàng</label>
+                                    <textarea class="form-control" name="address" rows="3" required
+                                              th:text="${nguoiDung.address}"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Ghi chú</label>
+                                    <textarea class="form-control" name="note" rows="3"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Phương thức thanh toán</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" 
+                                               name="paymentMethod" value="COD" checked>
+                                        <label class="form-check-label">
+                                            Thanh toán khi nhận hàng (COD)
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" 
+                                               name="paymentMethod" value="BANKING">
+                                        <label class="form-check-label">
+                                            Chuyển khoản ngân hàng
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thông tin đơn hàng -->
+                    <div class="col-md-6 mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Thông tin đơn hàng</h5>
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Sản phẩm</th>
+                                                <th>Size</th>
+                                                <th>Số lượng</th>
+                                                <th>Thành tiền</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="item : ${cart.danhSachSanPham}">
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <img th:src="@{${item.sanPham.hinhAnh}}"
+                                                             class="img-thumbnail me-2"
+                                                             style="width: 50px; height: 50px; object-fit: cover;">
+                                                        <span th:text="${item.sanPham.tenSanPham}">
+                                                            Tên sản phẩm
+                                                        </span>
+                                                    </div>
+                                                </td>
+                                                <td>[[${item.size.tenSize}]]</td>
+                                                <td th:text="${item.soLuong}">1</td>
+                                                <td th:text="${#numbers.formatDecimal(item.thanhTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                                    0 VNĐ
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="3" class="text-end"><strong>Tổng cộng:</strong></td>
+                                                <td><strong th:text="${#numbers.formatDecimal(cart.tongTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                                    0 VNĐ
+                                                </strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút đặt hàng -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        Đặt hàng
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html> 

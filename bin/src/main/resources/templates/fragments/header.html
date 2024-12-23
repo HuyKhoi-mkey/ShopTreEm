@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <header th:fragment="header" class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <i class="fas fa-baby me-2"></i>Shop Quần Áo Trẻ Em
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <!-- Thanh tìm kiếm -->
+                    <form class="d-flex mx-auto" action="/search" method="GET">
+                        <div class="input-group">
+                            <input class="form-control" type="search" name="keyword" 
+                                   placeholder="Tìm kiếm sản phẩm..." aria-label="Search">
+                            <button class="btn btn-outline-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Menu chính -->
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <!-- Menu danh mục -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" 
+                               role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-list me-2"></i>Danh mục
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li th:each="danhMuc : ${danhMucs}">
+                                    <a class="dropdown-item" 
+                                       th:href="@{/danh-muc/{id}(id=${danhMuc.id})}"
+                                       th:text="${danhMuc.tenDanhMuc}">Tên danh mục</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- Menu khi chưa đăng nhập -->
+                        <li class="nav-item" th:if="${session.nguoiDung == null}">
+                            <a class="nav-link" href="/dang-nhap">
+                                <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                            </a>
+                        </li>
+                        <li class="nav-item" th:if="${session.nguoiDung == null}">
+                            <a class="nav-link" href="/dang-ky">
+                                <i class="fas fa-user-plus me-2"></i>Đăng ký
+                            </a>
+                        </li>
+
+                        <!-- Menu khi đã đăng nhập -->
+                        <li class="nav-item dropdown" th:if="${session.nguoiDung != null}">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" 
+                               role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-2"></i>
+                                <span th:text="${session.nguoiDung.fullName}">Tài khoản</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <!-- Menu Admin -->
+                                <th:block th:if="${session.nguoiDung.role == 'ADMIN'}">
+                                    <li><h6 class="dropdown-header">Quản trị</h6></li>
+                                    <li><a class="dropdown-item" href="/admin/san-pham">
+                                        <i class="fas fa-box me-2"></i>Quản lý sản phẩm</a></li>
+                                    <li><a class="dropdown-item" href="/admin/don-hang">
+                                        <i class="fas fa-clipboard-list me-2"></i>Quản lý đơn hàng</a></li>
+                                    <li><a class="dropdown-item" href="/admin/nguoi-dung">
+                                        <i class="fas fa-users me-2"></i>Quản lý người dùng</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                </th:block>
+
+                                <!-- Menu User -->
+                                <li><a class="dropdown-item" href="/profile">
+                                    <i class="fas fa-user me-2"></i>Thông tin tài khoản</a></li>
+                                <li><a class="dropdown-item" href="/don-hang">
+                                    <i class="fas fa-shopping-bag me-2"></i>Đơn hàng của tôi</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="/dang-xuat">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Giỏ hàng -->
+                        <li class="nav-item ms-2">
+                            <a class="nav-link position-relative" href="/cart">
+                                <i class="fas fa-shopping-cart fa-lg"></i>
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                      th:text="${session.cart != null ? session.cart.tongSoLuong : 0}">
+                                    0
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Thanh link trang chủ và danh mục phụ -->
+        <div class="bg-light py-2">
+            <div class="container">
+                <ul class="nav justify-content-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Trang chủ</a>
+                    </li>
+                    <li class="nav-item" th:each="danhMuc : ${danhMucs}">
+                        <a class="nav-link" th:href="@{/danh-muc/{id}(id=${danhMuc.id})}"
+                           th:text="${danhMuc.tenDanhMuc}">Danh mục</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+</body>
+</html> 

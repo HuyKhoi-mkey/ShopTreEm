@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/main :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Trang chủ - Shop Quần Áo Trẻ Em</title>
+</head>
+<body>
+    <main>
+        <!-- Banner hoặc slider nếu có -->
+        <div id="carouselHome" class="carousel slide mb-4" data-bs-ride="carousel">
+            <!-- Thêm banner/slider ở đây nếu cần -->
+        </div>
+
+        <!-- Sản phẩm nổi bật -->
+        <section class="featured-products">
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div class="col" th:each="sanPham : ${sanPhams}">
+                    <div class="card product-card h-100">
+                        <img th:src="@{${sanPham.hinhAnh}}"
+                             class="card-img-top"
+                             alt="Hình sản phẩm">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${sanPham.tenSanPham}">Tên sản phẩm</h5>
+                            <p class="card-text price" 
+                               th:text="${#numbers.formatDecimal(sanPham.gia, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                Giá
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a th:href="@{/san-pham/{id}(id=${sanPham.id})}" 
+                                   class="btn btn-primary">Xem chi tiết</a>
+                                <form th:action="@{/cart/add/{id}(id=${sanPham.id})}" 
+                                      method="post" 
+                                      style="display: inline;">
+                                    <input type="hidden" name="quantity" value="1">
+                                    <input type="hidden" name="size" th:value="${sanPham.size.id}">
+                                    <button type="submit" class="btn btn-outline-success">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danh mục sản phẩm -->
+        <section class="categories mt-5">
+            <h2 class="section-title">Danh mục sản phẩm</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col" th:each="danhMuc : ${danhMucs}">
+                    <a th:href="@{/danh-muc/{id}(id=${danhMuc.id})}" 
+                       class="text-decoration-none">
+                        <div class="card h-100 category-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title" th:text="${danhMuc.tenDanhMuc}">
+                                    Tên danh mục
+                                </h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html> 

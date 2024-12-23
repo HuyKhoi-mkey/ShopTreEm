@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/admin :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Quản lý đơn hàng - Admin</title>
+</head>
+<body>
+    <main>
+        <!-- Alert Messages -->
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
+            [[${successMessage}]]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            [[${errorMessage}]]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Quản lý đơn hàng</h2>
+            <div class="d-flex gap-2">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        L���c theo trạng thái
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="?status=all">Tất cả</a></li>
+                        <li><a class="dropdown-item" href="?status=pending">Chờ xác nhận</a></li>
+                        <li><a class="dropdown-item" href="?status=confirmed">Đã xác nhận</a></li>
+                        <li><a class="dropdown-item" href="?status=shipping">Đang giao</a></li>
+                        <li><a class="dropdown-item" href="?status=completed">Đã giao</a></li>
+                        <li><a class="dropdown-item" href="?status=cancelled">Đã hủy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="donHang : ${danhSachDonHang}">
+                                <td th:text="${'#' + donHang.id}">Mã đơn</td>
+                                <td>
+                                    <div th:text="${donHang.nguoiDung.fullName}">Tên khách hàng</div>
+                                    <small class="text-muted" th:text="${donHang.nguoiDung.phone}">Số điện thoại</small>
+                                </td>
+                                <td th:text="${#temporals.format(donHang.ngayDat, 'dd/MM/yyyy HH:mm')}">Ngày đặt</td>
+                                <td th:text="${#numbers.formatDecimal(donHang.tongTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                    Tổng tiền
+                                </td>
+                                <td>
+                                    <span th:class="${'badge ' + 
+                                        (donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).CHO_XAC_NHAN ? 'bg-warning' : 
+                                        donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_XAC_NHAN ? 'bg-info' :
+                                        donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DANG_GIAO ? 'bg-primary' :
+                                        donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_GIAO ? 'bg-success' : 'bg-danger')}">
+                                        [[${donHang.trangThai.moTa}]]
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <!-- Nút xem chi tiết luôn hiển thị -->
+                                        <form style="display: inline;">
+                                            <button type="button" class="btn btn-sm btn-outline-info" 
+                                                    data-bs-toggle="modal" 
+                                                    th:data-bs-target="'#orderModal' + ${donHang.id}">
+                                                <i class="fas fa-eye" title="Xem chi tiết"></i>
+                                            </button>
+                                        </form>
+
+                                        <!-- Các nút thao tác khác chỉ hiển thị khi đơn hàng chưa hủy -->
+                                        <th:block th:if="${donHang.trangThai != T(com.example.demo.model.TrangThaiDonHang).DA_HUY}">
+                                            <th:block th:if="${donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).CHO_XAC_NHAN}">
+                                                <!-- Nút xác nhận và hủy -->
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DA_XAC_NHAN">
+                                                    <button type="submit" class="btn btn-sm btn-outline-success"
+                                                            onclick="return confirm('Xác nhận đơn hàng này?')">
+                                                        <i class="fas fa-check" title="Xác nhận đơn hàng"></i>
+                                                    </button>
+                                                </form>
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DA_HUY">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                            onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này?')">
+                                                        <i class="fas fa-times" title="Hủy đơn hàng"></i>
+                                                    </button>
+                                                </form>
+                                            </th:block>
+                                            
+                                            <th:block th:if="${donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_XAC_NHAN}">
+                                                <!-- Nút chuyển sang đang giao, thu hồi và hủy -->
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DANG_GIAO">
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary"
+                                                            onclick="return confirm('Chuyển sang trạng thái đang giao?')">
+                                                        <i class="fas fa-truck" title="Chuyển sang đang giao"></i>
+                                                    </button>
+                                                </form>
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="CHO_XAC_NHAN">
+                                                    <button type="submit" class="btn btn-sm btn-outline-warning"
+                                                            onclick="return confirm('Thu hồi về trạng thái chờ xác nhận?')">
+                                                        <i class="fas fa-undo" title="Thu hồi về chờ xác nhận"></i>
+                                                    </button>
+                                                </form>
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DA_HUY">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                            onclick="return confirm('Bạn có chắc muốn hủy đơn hàng này?')">
+                                                        <i class="fas fa-ban" title="Hủy đơn hàng"></i>
+                                                    </button>
+                                                </form>
+                                            </th:block>
+                                            
+                                            <th:block th:if="${donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DANG_GIAO}">
+                                                <!-- Nút chuyển sang đã giao và thu hồi -->
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DA_GIAO">
+                                                    <button type="submit" class="btn btn-sm btn-outline-success"
+                                                            onclick="return confirm('Xác nhận đã giao hàng thành công?')">
+                                                        <i class="fas fa-check-double" title="Xác nhận đã giao"></i>
+                                                    </button>
+                                                </form>
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DA_XAC_NHAN">
+                                                    <button type="submit" class="btn btn-sm btn-outline-warning"
+                                                            onclick="return confirm('Thu hồi về trạng thái đã xác nhận?')">
+                                                        <i class="fas fa-undo" title="Thu hồi về đã xác nhận"></i>
+                                                    </button>
+                                                </form>
+                                            </th:block>
+                                            
+                                            <th:block th:if="${donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_GIAO}">
+                                                <!-- Nút thu hồi về đang giao -->
+                                                <form th:action="@{/admin/don-hang/{id}/status(id=${donHang.id})}" 
+                                                      method="post" style="display: inline;">
+                                                    <input type="hidden" name="status" value="DANG_GIAO">
+                                                    <button type="submit" class="btn btn-sm btn-outline-warning"
+                                                            onclick="return confirm('Thu hồi về trạng thái đang giao?')">
+                                                        <i class="fas fa-undo" title="Thu hồi về đang giao"></i>
+                                                    </button>
+                                                </form>
+                                            </th:block>
+                                        </th:block>
+                                    </div>
+
+                                    <!-- Modal chi tiết đơn hàng -->
+                                    <div class="modal fade" th:id="'orderModal' + ${donHang.id}" tabindex="-1">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Chi tiết đơn hàng #[[${donHang.id}]]</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <!-- Thông tin khách hàng -->
+                                                    <div class="mb-4">
+                                                        <h6>Thông tin khách hàng</h6>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <p><strong>Họ tên:</strong> [[${donHang.nguoiDung.fullName}]]</p>
+                                                                <p><strong>Email:</strong> [[${donHang.nguoiDung.email}]]</p>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <p><strong>Số điện thoại:</strong> [[${donHang.nguoiDung.phone}]]</p>
+                                                                <p><strong>Địa chỉ:</strong> [[${donHang.nguoiDung.address}]]</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Chi tiết sản phẩm -->
+                                                    <h6>Chi tiết sản phẩm</h6>
+                                                    <div class="table-responsive">
+                                                        <table class="table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Sản phẩm</th>
+                                                                    <th>Giá</th>
+                                                                    <th>Số lượng</th>
+                                                                    <th>Thành tiền</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr th:each="chiTiet : ${donHang.chiTietDonHangs}">
+                                                                    <td>
+                                                                        <div class="d-flex align-items-center">
+                                                                            <img th:src="@{${chiTiet.sanPham.hinhAnh}}"
+                                                                                 class="img-thumbnail me-2"
+                                                                                 style="width: 50px; height: 50px; object-fit: cover;">
+                                                                            <div>
+                                                                                <span th:text="${chiTiet.sanPham.tenSanPham}"></span>
+                                                                                <small class="d-block text-muted">
+                                                                                    Size: [[${chiTiet.sanPham.size.tenSize}]] ([[${chiTiet.sanPham.size.kichThuoc}]])
+                                                                                </small>
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td th:text="${#numbers.formatDecimal(chiTiet.donGia, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                                                    <td th:text="${chiTiet.soLuong}"></td>
+                                                                    <td th:text="${#numbers.formatDecimal(chiTiet.donGia * chiTiet.soLuong, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+                                                                </tr>
+                                                            </tbody>
+                                                            <tfoot>
+                                                                <tr>
+                                                                    <td colspan="3" class="text-end"><strong>Tổng cộng:</strong></td>
+                                                                    <td><strong th:text="${#numbers.formatDecimal(donHang.tongTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></strong></td>
+                                                                </tr>
+                                                            </tfoot>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        
+        // Định nghĩa hàm updateStatus trong global scope
+        window.updateStatus = function(orderId, status) {
+            if (confirm('Bạn có chắc muốn cập nhật trạng thái đơn hàng?')) {
+                fetch(`/admin/don-hang/${orderId}/status`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        // Thêm CSRF token nếu Spring Security được bật
+                        // [[${_csrf.headerName}]]: [[${_csrf.token}]]
+                    },
+                    body: JSON.stringify({ status: status })
+                })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        throw new Error('Có lỗi xảy ra');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Có lỗi xảy ra khi cập nhật trạng thái đơn hàng');
+                });
+            }
+        }
+
+        // Thêm event listeners cho các nút
+        document.addEventListener('DOMContentLoaded', function() {
+            // Xử lý hiển thị thông báo nếu có
+            const urlParams = new URLSearchParams(window.location.search);
+            const message = urlParams.get('message');
+            if (message) {
+                alert(message);
+            }
+        });
+
+        /*]]>*/
+    </script>
+</body>
+</html> 
