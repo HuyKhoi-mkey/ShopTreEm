@@ -7,7 +7,7 @@ import java.util.List;
 public class GioHang {
     private List<ChiTietGioHang> danhSachSanPham = new ArrayList<>();
     
-    public void themSanPham(SanPham sanPham, int soLuong, String sizeId) {
+    public void themSanPham(SanPham sanPham, int soLuong, String sizeId, BigDecimal gia) {
         ChiTietGioHang chiTiet = danhSachSanPham.stream()
                 .filter(item -> item.getSanPham().getId().equals(sanPham.getId()) 
                         && item.getSize().getId().equals(sizeId))
@@ -20,8 +20,13 @@ public class GioHang {
             chiTiet = new ChiTietGioHang();
             chiTiet.setSanPham(sanPham);
             chiTiet.setSoLuong(soLuong);
-            chiTiet.setDonGia(sanPham.getGia());
-            chiTiet.setSize(sanPham.getSize());
+            chiTiet.setDonGia(gia);
+            Size size = sanPham.getSanPhamSizes().stream()
+                    .filter(s -> s.getSize().getId().equals(sizeId))
+                    .map(SanPhamSize::getSize)
+                    .findFirst()
+                    .orElse(null);
+            chiTiet.setSize(size);
             danhSachSanPham.add(chiTiet);
         }
     }

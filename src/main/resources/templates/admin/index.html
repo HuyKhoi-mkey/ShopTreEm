@@ -6,107 +6,252 @@
 </head>
 <body>
     <main>
-        <h2 class="mb-4">Dashboard</h2>
+        <!-- Thống kê tổng quan -->
+        <div class="row mb-4">
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Đơn hàng mới</h6>
+                                <h2 class="mb-0" th:text="${donHangMoi}">0</h2>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-shopping-cart fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="/admin/don-hang">Xem chi tiết</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Doanh thu tháng</h6>
+                                <h2 class="mb-0" th:text="${#numbers.formatDecimal(doanhThuThang, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">0 VNĐ</h2>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-dollar-sign fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="#doanhThuChart">Xem biểu đồ</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-info text-white mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Tổng sản phẩm</h6>
+                                <h2 class="mb-0" th:text="${tongSanPham}">0</h2>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-box fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="/admin/san-pham">Xem chi tiết</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-warning text-white mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Tổng khách hàng</h6>
+                                <h2 class="mb-0" th:text="${tongNguoiDung}">0</h2>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-users fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer d-flex align-items-center justify-content-between">
+                        <a class="small text-white stretched-link" href="/admin/nguoi-dung">Xem chi tiết</a>
+                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Biểu đồ doanh thu -->
         <div class="row">
-            <div class="col-xl-3 col-md-6 mb-4">
-                <div class="card border-left-primary shadow h-100 py-2">
+            <div class="col-xl-8">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar me-1"></i>
+                        Doanh thu theo tháng
+                    </div>
                     <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                    Đơn hàng mới</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${donHangMoi}">0</div>
-                            </div>
-                            <div class="col-auto">
-                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                            </div>
-                        </div>
+                        <canvas id="doanhThuChart"></canvas>
                     </div>
                 </div>
             </div>
-            <!-- Thêm các card thống kê khác -->
-        </div>
-        <div class="row mt-4">
-            <!-- Doanh thu tháng và năm -->
-            <div class="col-md-6">
-                <div class="card">
+            <div class="col-xl-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie me-1"></i>
+                        Doanh thu theo năm
+                    </div>
                     <div class="card-body">
-                        <h5 class="card-title">Doanh thu</h5>
-                        <div class="row">
-                            <div class="col-6">
-                                <div class="text-muted">Tháng này</div>
-                                <h3 class="text-primary" th:text="${#numbers.formatDecimal(doanhThuThang, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                                    0 VNĐ
-                                </h3>
-                            </div>
-                            <div class="col-6">
-                                <div class="text-muted">Năm nay</div>
-                                <h3 class="text-success" th:text="${#numbers.formatDecimal(doanhThuNam, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                                    0 VNĐ
-                                </h3>
-                            </div>
-                        </div>
+                        <canvas id="doanhThuPieChart"></canvas>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Biểu đồ thống kê -->
-        <div class="row mt-4">
-            <!-- Thống kê theo tháng -->
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Doanh thu theo tháng</h5>
-                        <div class="table-responsive">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Tháng</th>
-                                        <th>Doanh thu</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr th:each="entry : ${thongKeTheoThang}">
-                                        <td th:text="${entry.key}">Tháng</td>
-                                        <td th:text="${#numbers.formatDecimal(entry.value, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                                            0 VNĐ
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+        <!-- Đơn hàng mới nhất -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                Đơn hàng mới nhất
             </div>
-
-            <!-- Thống kê theo năm -->
-            <div class="col-md-6">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Doanh thu theo năm</h5>
-                        <div class="table-responsive">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Năm</th>
-                                        <th>Doanh thu</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr th:each="entry : ${thongKeTheoNam}">
-                                        <td th:text="${entry.key}">Năm</td>
-                                        <td th:text="${#numbers.formatDecimal(entry.value, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                                            0 VNĐ
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Ngày đặt</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="donHang : ${danhSachDonHang}">
+                                <td th:text="${'#' + donHang.id}">Mã đơn</td>
+                                <td>
+                                    <div th:text="${donHang.nguoiDung.fullName}">Tên khách hàng</div>
+                                    <small class="text-muted" th:text="${donHang.nguoiDung.phone}">Số điện thoại</small>
+                                </td>
+                                <td th:text="${#temporals.format(donHang.ngayDat, 'dd/MM/yyyy HH:mm')}">Ngày đặt</td>
+                                <td th:text="${#numbers.formatDecimal(donHang.tongTien, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                    Tổng tiền
+                                </td>
+                                <td>
+                                    <span th:class="${'badge ' + 
+                                        (donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).CHO_XAC_NHAN ? 'bg-warning' : 
+                                        donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_XAC_NHAN ? 'bg-info' :
+                                        donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DANG_GIAO ? 'bg-primary' :
+                                        donHang.trangThai == T(com.example.demo.model.TrangThaiDonHang).DA_GIAO ? 'bg-success' : 'bg-danger')}">
+                                        [[${donHang.trangThai.moTa}]]
+                                    </span>
+                                </td>
+                                <td>
+                                    <a th:href="@{/admin/don-hang}" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </main>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Khởi tạo biểu đồ -->
+    <script th:inline="javascript">
+    /*<![CDATA[*/
+        // Dữ liệu thống kê theo tháng
+        const doanhThuData = /*[[${thongKeTheoThang}]]*/ [];
+        const labels = doanhThuData.map(item => 'Tháng ' + item.thang);
+        const values = doanhThuData.map(item => item.doanhThu);
+
+        // Biểu đồ cột
+        const ctx = document.getElementById('doanhThuChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgb(54, 162, 235)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return new Intl.NumberFormat('vi-VN', {
+                                    style: 'currency',
+                                    currency: 'VND'
+                                }).format(value);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Dữ liệu thống kê theo năm
+        const doanhThuNamData = /*[[${thongKeTheoNam}]]*/ [];
+        const namLabels = doanhThuNamData.map(item => 'Năm ' + item.nam);
+        const namValues = doanhThuNamData.map(item => item.doanhThu);
+
+        // Biểu đồ tròn
+        const pieCtx = document.getElementById('doanhThuPieChart');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: namLabels,
+                datasets: [{
+                    data: namValues,
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(75, 192, 192, 0.5)'
+                    ],
+                    borderColor: [
+                        'rgb(255, 99, 132)',
+                        'rgb(54, 162, 235)',
+                        'rgb(255, 206, 86)',
+                        'rgb(75, 192, 192)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return new Intl.NumberFormat('vi-VN', {
+                                    style: 'currency',
+                                    currency: 'VND'
+                                }).format(context.raw);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    /*]]>*/
+    </script>
 </body>
 </html> 

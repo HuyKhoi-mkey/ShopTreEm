@@ -2,7 +2,9 @@ package com.example.demo.controller;
 
 import com.example.demo.model.GioHang;
 import com.example.demo.model.SanPham;
+import com.example.demo.model.SanPhamSize;
 import com.example.demo.service.SanPhamService;
+import com.example.demo.service.SanPhamSizeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,6 +19,9 @@ public class GioHangController extends BaseController {
     @Autowired
     private SanPhamService sanPhamService;
 
+    @Autowired
+    private SanPhamSizeService sanPhamSizeService;
+
     @GetMapping
     public String viewCart(Model model, HttpSession session) {
         GioHang cart = getOrCreateCart(session);
@@ -27,19 +32,18 @@ public class GioHangController extends BaseController {
     @PostMapping("/add/{id}")
     public String addToCart(@PathVariable Long id, 
                            @RequestParam(defaultValue = "1") Integer quantity,
-                           @RequestParam(required = false) String size,
+                           @RequestParam String size,
                            HttpSession session,
                            RedirectAttributes redirectAttributes) {
         try {
-            SanPham sanPham = sanPhamService.laySanPhamTheoId(id);
-            if (sanPham != null) {
-                String sizeId = size != null ? size : sanPham.getSize().getId();
+            SanPhamSize sanPhamSize = sanPhamSizeService.laySanPhamSize(id, size);
+            if (sanPhamSize != null && sanPhamSize.getSoLuong() >= quantity) {
                 GioHang cart = getOrCreateCart(session);
-                cart.themSanPham(sanPham, quantity, sizeId);
+                cart.themSanPham(sanPhamSize.getSanPham(), quantity, size, sanPhamSize.getGia());
                 session.setAttribute("cart", cart);
                 redirectAttributes.addFlashAttribute("successMessage", "Đã thêm sản phẩm vào giỏ hàng!");
             } else {
-                redirectAttributes.addFlashAttribute("errorMessage", "Không tìm thấy sản phẩm!");
+                redirectAttributes.addFlashAttribute("errorMessage", "Số lượng sản phẩm không đủ!");
             }
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("errorMessage", "Có lỗi xảy ra: " + e.getMessage());

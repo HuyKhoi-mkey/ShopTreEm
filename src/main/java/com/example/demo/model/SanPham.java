@@ -2,6 +2,8 @@ package com.example.demo.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "san_pham")
@@ -23,6 +25,9 @@ public class SanPham {
     @ManyToOne
     @JoinColumn(name = "size_id")
     private Size size;
+
+    @OneToMany(mappedBy = "sanPham", cascade = CascadeType.ALL)
+    private List<SanPhamSize> sanPhamSizes = new ArrayList<>();
 
     // Getters and Setters
     public Long getId() {
@@ -87,5 +92,13 @@ public class SanPham {
 
     public void setSize(Size size) {
         this.size = size;
+    }
+
+    public List<SanPhamSize> getSanPhamSizes() {
+        return sanPhamSizes;
+    }
+
+    public void setSanPhamSizes(List<SanPhamSize> sanPhamSizes) {
+        this.sanPhamSizes = sanPhamSizes;
     }
 } 

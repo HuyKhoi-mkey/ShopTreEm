@@ -36,15 +36,18 @@
                         <h1 class="product-title mb-3" th:text="${sanPham.tenSanPham}">Tên sản phẩm</h1>
 
                         <div class="product-price mb-4">
-                            <span class="current-price"
-                                th:text="${#numbers.formatDecimal(sanPham.gia, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
-                                Giá
+                            <span th:each="sanPhamSize : ${sanPhamSizes}" 
+                                  th:data-size="${sanPhamSize.size.id}" 
+                                  th:data-price="${sanPhamSize.gia}"
+                                  class="size-price"
+                                  style="display: none;">
+                                [[${#numbers.formatDecimal(sanPhamSize.gia, 0, 'COMMA', 0, 'POINT')}]] VNĐ
                             </span>
                         </div>
 
                         <div class="product-description mb-4">
                             <h6>Mô tả sản phẩm</h6>
-                            <p th:text="${sanPham.moTa}">Mô tả chi tiết sản phẩm</p>
+                            <p th:text="${sanPham.moTa}">Mô tả chi tiết s��n phẩm</p>
                         </div>
 
                         <!-- Form thêm vào giỏ hàng -->
@@ -57,9 +60,10 @@
                                     <label for="size" class="form-label">Chọn Size:</label>
                                     <select id="size" name="size" class="form-select" required>
                                         <option value="">-- Chọn size --</option>
-                                        <option th:each="size : ${danhSachSize}" th:value="${size.id}"
-                                            th:text="${size.tenSize + ' (' + size.kichThuoc + ')'}"
-                                            th:selected="${sanPham.size != null && sanPham.size.id == size.id}">
+                                        <option th:each="sanPhamSize : ${sanPhamSizes}" 
+                                                th:value="${sanPhamSize.size.id}"
+                                                th:text="${sanPhamSize.size.tenSize + ' (' + sanPhamSize.size.kichThuoc + ') - ' + sanPhamSize.soLuong + ' sản phẩm'}"
+                                                th:disabled="${sanPhamSize.soLuong <= 0}">
                                             Size
                                         </option>
                                     </select>
@@ -87,6 +91,22 @@
             </div>
         </div>
     </main>
+
+    <script th:inline="javascript">
+    document.getElementById('size').addEventListener('change', function() {
+        // Ẩn tất cả giá
+        document.querySelectorAll('.size-price').forEach(el => el.style.display = 'none');
+        
+        // Hiển thị giá của size được chọn
+        const selectedSize = this.value;
+        if(selectedSize) {
+            const priceElement = document.querySelector(`.size-price[data-size="${selectedSize}"]`);
+            if(priceElement) {
+                priceElement.style.display = 'block';
+            }
+        }
+    });
+    </script>
 </body>
 
 </html>

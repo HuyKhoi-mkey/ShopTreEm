@@ -76,6 +76,18 @@ CREATE TABLE chi_tiet_don_hang (
     FOREIGN KEY (size_id) REFERENCES size(id)
 );
 
+-- Tạo bảng san_pham_size để lưu kích thước cho từng sản phẩm
+CREATE TABLE san_pham_size (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    san_pham_id BIGINT NOT NULL,
+    size_id VARCHAR(20) NOT NULL,
+    so_luong INT NOT NULL DEFAULT 0,
+    gia DECIMAL(10, 0) NOT NULL,
+    FOREIGN KEY (san_pham_id) REFERENCES san_pham(id),
+    FOREIGN KEY (size_id) REFERENCES size(id),
+    UNIQUE KEY unique_san_pham_size (san_pham_id, size_id)
+);
+
 -- Thêm dữ liệu mẫu cho danh_muc
 INSERT INTO danh_muc (ten_danh_muc) VALUES 
 ('Áo'),
@@ -93,6 +105,21 @@ INSERT INTO san_pham (ten_san_pham, mo_ta, gia, so_luong, hinh_anh, danh_muc_id,
 ('Quần short kaki', 'Quần short kaki thoáng mát', 180000, 35, 'sp_06.jpg', 2, 'SIZE_2'),
 ('Váy hoa nhí', 'Váy hoa nh xinh xắn', 220000, 30, 'sp_07.jpg', 3, 'SIZE_3'),
 ('Nón bucket', 'Nón bucket thời trang', 120000, 45, 'sp_08.jpg', 4, 'SIZE_1');
+
+-- Thêm dữ liệu mẫu cho san_pham_size
+INSERT INTO san_pham_size (san_pham_id, size_id, so_luong, gia) VALUES
+-- Sản phẩm 1
+(1, 'SIZE_1', 10, 150000),
+(1, 'SIZE_2', 8, 160000),
+(1, 'SIZE_3', 5, 170000),
+-- Sản phẩm 2
+(2, 'SIZE_2', 12, 350000),
+(2, 'SIZE_3', 7, 360000),
+(2, 'SIZE_4', 6, 370000),
+-- Sản phẩm 3
+(3, 'SIZE_1', 15, 250000),
+(3, 'SIZE_2', 10, 260000),
+(3, 'SIZE_3', 8, 270000);
 
 -- Thêm dữ liệu mẫu cho nguoi_dung (mật khẩu không mã hóa)
 INSERT INTO nguoi_dung (username, password, full_name, email, phone, address, role) VALUES 

@@ -2,6 +2,9 @@ package com.example.demo.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Size {
@@ -9,6 +12,9 @@ public class Size {
     private String id;
     private String tenSize;
     private String kichThuoc;
+
+    @OneToMany(mappedBy = "size")
+    private List<SanPhamSize> sanPhamSizes = new ArrayList<>();
 
     // Getters and Setters
     public String getId() {
@@ -33,5 +39,13 @@ public class Size {
 
     public void setKichThuoc(String kichThuoc) {
         this.kichThuoc = kichThuoc;
+    }
+
+    public List<SanPhamSize> getSanPhamSizes() {
+        return sanPhamSizes;
+    }
+
+    public void setSanPhamSizes(List<SanPhamSize> sanPhamSizes) {
+        this.sanPhamSizes = sanPhamSizes;
     }
 } 
