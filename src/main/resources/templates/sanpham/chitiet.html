@@ -48,6 +48,10 @@
                         <div class="product-description mb-4">
                             <h6>Mô tả sản phẩm</h6>
                             <p th:text="${sanPham.moTa}">Mô tả chi tiết s��n phẩm</p>
+                            <p class="card-text price" 
+                               th:text="${#numbers.formatDecimal(sanPham.gia, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'">
+                                Giá
+                            </p>
                         </div>
 
                         <!-- Form thêm vào giỏ hàng -->

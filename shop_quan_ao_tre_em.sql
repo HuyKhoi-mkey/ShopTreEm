@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
--- Máy chủ: localhost:3307
--- Thời gian đã tạo: Th12 23, 2024 lúc 06:32 AM
--- Phiên bản máy phục vụ: 8.0.30
--- Phiên bản PHP: 8.2.12
+-- Host: localhost:3306
+-- Generation Time: Dec 23, 2024 at 08:29 AM
+-- Server version: 8.0.30
+-- PHP Version: 8.1.10
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Cơ sở dữ liệu: `shop_quan_ao_tre_em`
+-- Database: `shop_quan_ao_tre_em`
 --
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `chi_tiet_don_hang`
+-- Table structure for table `chi_tiet_don_hang`
 --
 
 CREATE TABLE `chi_tiet_don_hang` (
@@ -37,31 +37,16 @@ CREATE TABLE `chi_tiet_don_hang` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `chi_tiet_don_hang`
+-- Dumping data for table `chi_tiet_don_hang`
 --
 
 INSERT INTO `chi_tiet_don_hang` (`id`, `don_hang_id`, `san_pham_id`, `size_id`, `so_luong`, `don_gia`) VALUES
-(1, 4, 1, 'SIZE_1', 3, 150000.00),
-(2, 4, 3, 'SIZE_2', 1, 300000.00),
-(3, 5, 2, 'SIZE_2', 1, 250000.00),
-(4, 5, 4, 'SIZE_1', 2, 115000.00),
-(5, 6, 5, 'SIZE_4', 2, 280000.00),
-(6, 6, 3, 'SIZE_2', 1, 360000.00),
-(7, 7, 1, 'SIZE_1', 2, 150000.00),
-(8, 7, 2, 'SIZE_2', 1, 350000.00),
-(9, 8, 4, 'SIZE_1', 3, 180000.00),
-(10, 9, 5, 'SIZE_4', 2, 415000.00),
-(11, 10, 2, 'SIZE_2', 2, 345000.00),
-(12, 11, 3, 'SIZE_3', 2, 390000.00),
-(13, 12, 1, 'SIZE_1', 2, 275000.00),
-(14, 14, 1, 'SIZE_1', 1, 150000.00),
-(15, 14, 1, 'SIZE_2', 1, 160000.00),
-(16, 15, 2, 'SIZE_4', 1, 370000.00);
+(17, 16, 11, 'SIZE_3', 15, '150000.00');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `danh_muc`
+-- Table structure for table `danh_muc`
 --
 
 CREATE TABLE `danh_muc` (
@@ -70,7 +55,7 @@ CREATE TABLE `danh_muc` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `danh_muc`
+-- Dumping data for table `danh_muc`
 --
 
 INSERT INTO `danh_muc` (`id`, `ten_danh_muc`) VALUES
@@ -82,7 +67,7 @@ INSERT INTO `danh_muc` (`id`, `ten_danh_muc`) VALUES
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `don_hang`
+-- Table structure for table `don_hang`
 --
 
 CREATE TABLE `don_hang` (
@@ -96,30 +81,16 @@ CREATE TABLE `don_hang` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `don_hang`
+-- Dumping data for table `don_hang`
 --
 
 INSERT INTO `don_hang` (`id`, `nguoi_dung_id`, `ngay_dat`, `tong_tien`, `trang_thai`, `ghi_chu`, `phuong_thuc_thanh_toan`) VALUES
-(1, 2, '2024-03-20 10:00:00', 450000.00, 'CHO_XAC_NHAN', NULL, NULL),
-(2, 2, '2024-03-19 15:30:00', 300000.00, 'DA_XAC_NHAN', NULL, NULL),
-(3, 3, '2024-03-18 09:15:00', 520000.00, 'DANG_GIAO', NULL, NULL),
-(4, 2, '2024-03-01 08:00:00', 750000.00, 'DA_GIAO', NULL, NULL),
-(5, 3, '2024-03-05 14:20:00', 480000.00, 'DA_GIAO', NULL, NULL),
-(6, 2, '2024-02-15 11:30:00', 920000.00, 'DA_GIAO', NULL, NULL),
-(7, 3, '2024-02-20 16:45:00', 650000.00, 'DA_GIAO', NULL, NULL),
-(8, 2, '2024-01-10 09:00:00', 540000.00, 'DA_GIAO', NULL, NULL),
-(9, 3, '2024-01-25 13:15:00', 830000.00, 'DA_GIAO', NULL, NULL),
-(10, 2, '2023-12-15 10:30:00', 690000.00, 'DA_GIAO', NULL, NULL),
-(11, 3, '2023-11-20 15:45:00', 780000.00, 'DA_GIAO', NULL, NULL),
-(12, 2, '2023-10-05 11:20:00', 550000.00, 'DA_GIAO', NULL, NULL),
-(13, 2, '2024-03-17 14:00:00', 280000.00, 'DA_HUY', NULL, NULL),
-(14, 1, '2024-12-23 13:19:35', 310000.00, 'CHO_XAC_NHAN', '', 'COD'),
-(15, 1, '2024-12-23 13:26:24', 370000.00, 'CHO_XAC_NHAN', '11', 'COD');
+(16, 4, '2024-12-23 15:28:03', '2250000.00', 'DA_GIAO', 'Giao nhanh không tôi boom hàng ', 'COD');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `nguoi_dung`
+-- Table structure for table `nguoi_dung`
 --
 
 CREATE TABLE `nguoi_dung` (
@@ -134,18 +105,17 @@ CREATE TABLE `nguoi_dung` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `nguoi_dung`
+-- Dumping data for table `nguoi_dung`
 --
 
 INSERT INTO `nguoi_dung` (`id`, `username`, `password`, `full_name`, `email`, `phone`, `address`, `role`) VALUES
 (1, 'admin', '123456', 'Admin', 'admin@example.com', '0123456789', 'Địa chỉ admin', 'ADMIN'),
-(2, 'user1', '123456', 'Nguyễn Văn A', 'user1@example.com', '0987654321', '123 Đường ABC, Quận 1, TP.HCM', 'KHACH_HANG'),
-(3, 'user2', '123456', 'Trần Thị B', 'user2@example.com', '0909123456', '456 Đường XYZ, Quận 2, TP.HCM', 'KHACH_HANG');
+(4, 'Aloi ', '123456', 'Giàng À Lôi', 'Aloi@gmail.com', '0123456781', 'Hà Nội Xịn ', 'KHACH_HANG');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `san_pham`
+-- Table structure for table `san_pham`
 --
 
 CREATE TABLE `san_pham` (
@@ -160,24 +130,27 @@ CREATE TABLE `san_pham` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `san_pham`
+-- Dumping data for table `san_pham`
 --
 
 INSERT INTO `san_pham` (`id`, `ten_san_pham`, `mo_ta`, `gia`, `so_luong`, `hinh_anh`, `danh_muc_id`, `size_id`) VALUES
-(1, 'Áo thun Mickey', 'Áo thun cotton in hình Mickey dễ thương', 150000.00, 50, 'sp_01.jpg', 1, 'SIZE_1'),
-(2, 'Quần jean basic', 'Quần jean basic cho bé, co giãn tốt', 250000.00, 30, 'sp_02.jpg', 2, 'SIZE_2'),
-(3, 'Váy công chúa', 'Váy công chúa nhiều màu sắc', 300000.00, 20, 'sp_03.jpg', 3, 'SIZE_3'),
-(4, 'Mũ len', 'Mũ len ấm áp nhiều màu', 100000.00, 40, 'sp_04.jpg', 4, 'SIZE_1'),
-(5, 'Áo khoác denim', 'Áo khoác denim phong cách', 280000.00, 25, 'sp_05.jpg', 1, 'SIZE_4'),
-(6, 'Quần short kaki', 'Quần short kaki thoáng mát', 180000.00, 35, 'sp_06.jpg', 2, 'SIZE_2'),
-(7, 'Váy hoa nhí', 'Váy hoa nh xinh xắn', 220000.00, 30, 'sp_07.jpg', 3, 'SIZE_3'),
-(8, 'Nón bucket', 'Nón bucket thời trang', 120000.00, 45, 'sp_08.jpg', 4, 'SIZE_1'),
-(9, '232', '232', 232.00, 232, '/images/products/1734935137066_avt.jpg', 1, 'SIZE_1');
+(1, 'Áo thun trơn trắng ', 'Áo thun cotton  thoáng mát ', '150000.00', 50, '/images/products/1734937786978_1734779799722_m_1563443822.jpg', 1, 'SIZE_4'),
+(2, 'Bộ quần áo kaki cho bé trai (vàng)', 'Quần áo kaki giữu form tốt, thòi trang', '250000.00', 30, '/images/products/1734938177898_1734779736730_1563416558.jpg', 2, 'SIZE_4'),
+(3, 'Váy công chúa (trắng)', 'Váy công chúa dễ thương, hiền dịu.', '300000.00', 20, '/images/products/1734938255629_1734779752917_m_1563443769.jpg', 3, 'SIZE_3'),
+(4, 'Đồ bộ học tiết chữ V cho bé trai', 'Bộ quần áo thun chữ V thoáng mát, cotton co dãn 4 chiều', '300000.00', 40, '/images/products/1734938391948_1734782348270_1563246897.jpg', 1, 'SIZE_4'),
+(5, 'Áo khoác denim cho bé gái ', 'Áo khoác denim phong cách', '280000.00', 25, '/images/products/1734938422744_1734840192320_1734782331196_product3.jpg', 1, 'SIZE_4'),
+(6, 'Quần short kaki cho bé', 'Quần short kaki thoáng mát', '180000.00', 35, '/images/products/1734938440534_1734779430718_product2.jpg', 2, 'SIZE_2'),
+(7, 'Váy hoa nhí', 'Váy hoa nh xinh xắn', '220000.00', 30, '/images/products/1734938463141_1734779778892_m_1563443021.jpg', 3, 'SIZE_3'),
+(8, 'Nón bucket', 'Nón bucket thời trang', '120000.00', 45, '/images/products/1734938474900_nonbucket.jpg', 4, 'SIZE_1'),
+(9, 'Váy công chúa (hồng)', 'Váy công chúa dễ thương.', '250000.00', 232, '/images/products/1734938523384_1734782313013_m_1563443778.jpg', 3, 'SIZE_1'),
+(10, 'Áo thun chất ', 'áo thun cotton thoáng mát ', '1000000.00', 100000, '/images/products/1734938531846_1734842277418_ao1.jpg', 1, 'SIZE_1'),
+(11, 'Túi đeo chéo cá tính cho bé trai', 'Túi đeo chéo chất đa năng, tiện dụng.', '150000.00', 100, '/images/products/1734938584266_1734841359433_tuideocheochobe.jpg', 4, 'SIZE_4'),
+(12, 'Túi đeo chéo nữ tính cho bé gái ', 'Túi đeo chéo dễ thương ', '250000.00', 80, '/images/products/1734938614496_tuibegai.jpg', 4, 'SIZE_3');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `san_pham_size`
+-- Table structure for table `san_pham_size`
 --
 
 CREATE TABLE `san_pham_size` (
@@ -189,24 +162,63 @@ CREATE TABLE `san_pham_size` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `san_pham_size`
+-- Dumping data for table `san_pham_size`
 --
 
 INSERT INTO `san_pham_size` (`id`, `san_pham_id`, `size_id`, `so_luong`, `gia`) VALUES
-(1, 1, 'SIZE_1', 10, 150000.00),
-(2, 1, 'SIZE_2', 8, 160000.00),
-(3, 1, 'SIZE_3', 5, 170000.00),
-(4, 2, 'SIZE_2', 12, 350000.00),
-(5, 2, 'SIZE_3', 7, 360000.00),
-(6, 2, 'SIZE_4', 6, 370000.00),
-(7, 3, 'SIZE_1', 15, 250000.00),
-(8, 3, 'SIZE_2', 10, 260000.00),
-(9, 3, 'SIZE_3', 8, 270000.00);
+(1, 1, 'SIZE_1', 10, '150000.00'),
+(2, 1, 'SIZE_2', 10, '150000.00'),
+(3, 1, 'SIZE_3', 10, '150000.00'),
+(4, 1, 'SIZE_4', 20, '150000.00'),
+(5, 2, 'SIZE_1', 10, '250000.00'),
+(6, 2, 'SIZE_2', 5, '250000.00'),
+(7, 2, 'SIZE_3', 5, '250000.00'),
+(8, 2, 'SIZE_4', 10, '250000.00'),
+(9, 3, 'SIZE_1', 5, '300000.00'),
+(10, 3, 'SIZE_2', 5, '300000.00'),
+(11, 3, 'SIZE_3', 5, '300000.00'),
+(12, 3, 'SIZE_4', 5, '300000.00'),
+(13, 4, 'SIZE_1', 10, '300000.00'),
+(14, 4, 'SIZE_2', 10, '300000.00'),
+(15, 4, 'SIZE_3', 10, '300000.00'),
+(16, 4, 'SIZE_4', 10, '300000.00'),
+(17, 5, 'SIZE_1', 10, '280000.00'),
+(18, 5, 'SIZE_2', 5, '280000.00'),
+(19, 5, 'SIZE_3', 5, '280000.00'),
+(20, 5, 'SIZE_4', 5, '280000.00'),
+(21, 6, 'SIZE_1', 10, '180000.00'),
+(22, 6, 'SIZE_2', 10, '180000.00'),
+(23, 6, 'SIZE_3', 10, '180000.00'),
+(24, 6, 'SIZE_4', 5, '180000.00'),
+(25, 7, 'SIZE_1', 10, '220000.00'),
+(26, 7, 'SIZE_2', 5, '220000.00'),
+(27, 7, 'SIZE_3', 10, '220000.00'),
+(28, 7, 'SIZE_4', 5, '220000.00'),
+(29, 8, 'SIZE_1', 10, '120000.00'),
+(30, 8, 'SIZE_2', 10, '120000.00'),
+(31, 8, 'SIZE_3', 10, '120000.00'),
+(32, 8, 'SIZE_4', 15, '120000.00'),
+(33, 9, 'SIZE_1', 100, '250000.00'),
+(34, 9, 'SIZE_2', 50, '250000.00'),
+(35, 9, 'SIZE_3', 50, '250000.00'),
+(36, 9, 'SIZE_4', 32, '250000.00'),
+(37, 10, 'SIZE_1', 50000, '1000000.00'),
+(38, 10, 'SIZE_2', 20000, '1000000.00'),
+(39, 10, 'SIZE_3', 20000, '1000000.00'),
+(40, 10, 'SIZE_4', 10000, '1000000.00'),
+(41, 11, 'SIZE_1', 50, '150000.00'),
+(42, 11, 'SIZE_2', 20, '150000.00'),
+(43, 11, 'SIZE_3', 20, '150000.00'),
+(44, 11, 'SIZE_4', 10, '150000.00'),
+(45, 12, 'SIZE_1', 40, '250000.00'),
+(46, 12, 'SIZE_2', 10, '250000.00'),
+(47, 12, 'SIZE_3', 20, '250000.00'),
+(48, 12, 'SIZE_4', 10, '250000.00');
 
 -- --------------------------------------------------------
 
 --
--- Cấu trúc bảng cho bảng `size`
+-- Table structure for table `size`
 --
 
 CREATE TABLE `size` (
@@ -216,21 +228,21 @@ CREATE TABLE `size` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
--- Đang đổ dữ liệu cho bảng `size`
+-- Dumping data for table `size`
 --
 
 INSERT INTO `size` (`id`, `ten_size`, `kich_thuoc`) VALUES
-('SIZE_1', 'Size 1', '70-75cm'),
-('SIZE_2', 'Size 2', '75-80cm'),
-('SIZE_3', 'Size 3', '80-85cm'),
-('SIZE_4', 'Size 4', '85-90cm');
+('SIZE_1', 'Size 1', '3-5 tuổi'),
+('SIZE_2', 'Size 2', '5-7 tuổi'),
+('SIZE_3', 'Size 3', '7-9 tuổi'),
+('SIZE_4', 'Size 4', '9-11 tuổi ');
 
 --
--- Chỉ mục cho các bảng đã đổ
+-- Indexes for dumped tables
 --
 
 --
--- Chỉ mục cho bảng `chi_tiet_don_hang`
+-- Indexes for table `chi_tiet_don_hang`
 --
 ALTER TABLE `chi_tiet_don_hang`
   ADD PRIMARY KEY (`id`),
@@ -239,27 +251,27 @@ ALTER TABLE `chi_tiet_don_hang`
   ADD KEY `size_id` (`size_id`);
 
 --
--- Chỉ mục cho bảng `danh_muc`
+-- Indexes for table `danh_muc`
 --
 ALTER TABLE `danh_muc`
   ADD PRIMARY KEY (`id`);
 
 --
--- Chỉ mục cho bảng `don_hang`
+-- Indexes for table `don_hang`
 --
 ALTER TABLE `don_hang`
   ADD PRIMARY KEY (`id`),
   ADD KEY `nguoi_dung_id` (`nguoi_dung_id`);
 
 --
--- Chỉ mục cho bảng `nguoi_dung`
+-- Indexes for table `nguoi_dung`
 --
 ALTER TABLE `nguoi_dung`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `username` (`username`);
 
 --
--- Chỉ mục cho bảng `san_pham`
+-- Indexes for table `san_pham`
 --
 ALTER TABLE `san_pham`
   ADD PRIMARY KEY (`id`),
@@ -267,7 +279,7 @@ ALTER TABLE `san_pham`
   ADD KEY `size_id` (`size_id`);
 
 --
--- Chỉ mục cho bảng `san_pham_size`
+-- Indexes for table `san_pham_size`
 --
 ALTER TABLE `san_pham_size`
   ADD PRIMARY KEY (`id`),
@@ -275,57 +287,57 @@ ALTER TABLE `san_pham_size`
   ADD KEY `size_id` (`size_id`);
 
 --
--- Chỉ mục cho bảng `size`
+-- Indexes for table `size`
 --
 ALTER TABLE `size`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT cho các bảng đã đổ
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT cho bảng `chi_tiet_don_hang`
+-- AUTO_INCREMENT for table `chi_tiet_don_hang`
 --
 ALTER TABLE `chi_tiet_don_hang`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
--- AUTO_INCREMENT cho bảng `danh_muc`
+-- AUTO_INCREMENT for table `danh_muc`
 --
 ALTER TABLE `danh_muc`
   MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT cho bảng `don_hang`
+-- AUTO_INCREMENT for table `don_hang`
 --
 ALTER TABLE `don_hang`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
--- AUTO_INCREMENT cho bảng `nguoi_dung`
+-- AUTO_INCREMENT for table `nguoi_dung`
 --
 ALTER TABLE `nguoi_dung`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT cho bảng `san_pham`
+-- AUTO_INCREMENT for table `san_pham`
 --
 ALTER TABLE `san_pham`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
--- AUTO_INCREMENT cho bảng `san_pham_size`
+-- AUTO_INCREMENT for table `san_pham_size`
 --
 ALTER TABLE `san_pham_size`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
--- Các ràng buộc cho các bảng đã đổ
+-- Constraints for dumped tables
 --
 
 --
--- Các ràng buộc cho bảng `chi_tiet_don_hang`
+-- Constraints for table `chi_tiet_don_hang`
 --
 ALTER TABLE `chi_tiet_don_hang`
   ADD CONSTRAINT `chi_tiet_don_hang_ibfk_1` FOREIGN KEY (`don_hang_id`) REFERENCES `don_hang` (`id`),
@@ -333,20 +345,20 @@ ALTER TABLE `chi_tiet_don_hang`
   ADD CONSTRAINT `chi_tiet_don_hang_ibfk_3` FOREIGN KEY (`size_id`) REFERENCES `size` (`id`);
 
 --
--- Các ràng buộc cho bảng `don_hang`
+-- Constraints for table `don_hang`
 --
 ALTER TABLE `don_hang`
   ADD CONSTRAINT `don_hang_ibfk_1` FOREIGN KEY (`nguoi_dung_id`) REFERENCES `nguoi_dung` (`id`);
 
 --
--- Các ràng buộc cho bảng `san_pham`
+-- Constraints for table `san_pham`
 --
 ALTER TABLE `san_pham`
   ADD CONSTRAINT `san_pham_ibfk_1` FOREIGN KEY (`danh_muc_id`) REFERENCES `danh_muc` (`id`),
   ADD CONSTRAINT `san_pham_ibfk_2` FOREIGN KEY (`size_id`) REFERENCES `size` (`id`);
 
 --
--- Các ràng buộc cho bảng `san_pham_size`
+-- Constraints for table `san_pham_size`
 --
 ALTER TABLE `san_pham_size`
   ADD CONSTRAINT `san_pham_size_ibfk_1` FOREIGN KEY (`san_pham_id`) REFERENCES `san_pham` (`id`),
